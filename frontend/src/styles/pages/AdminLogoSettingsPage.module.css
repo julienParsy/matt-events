@@ -10,7 +10,7 @@
     padding: 0 1.25rem;
     border-radius: 14px;
     background: #1a1a1a;
-    box-shadow: 0 0 16px rgba(100, 108, 255, 0.45);
+    box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 45%, transparent);
 }
 
 .mockLogo,

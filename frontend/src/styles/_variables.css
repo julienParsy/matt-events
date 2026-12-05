@@ -1,49 +1,87 @@
 /* @feature ui — Variables du thème (couleurs, rayons, hauteurs) */
 
+/* =========================================================
+   Palettes de couleurs : data-palette sur <html>
+   (posé par le script de index.html, puis par le sélecteur de la navbar, voir src/hooks/usePalette.js).
+   Chaque palette donne 3 couleurs ; tout le reste du thème en découle.
+   --accent : liens, survols, onglets actifs · --accent-2 : boutons principaux · --accent-2-light : prix
+   ========================================================= */
+:root,
+:root[data-palette="neon"] {
+    --accent: #646cff;
+    --accent-2: #308546;
+    --accent-2-light: #22c55e;
+}
+
+:root[data-palette="rouge"] {
+    --accent: #f43f5e;
+    --accent-2: #be123c;
+    --accent-2-light: #fb7185;
+}
+
+:root[data-palette="ocean"] {
+    --accent: #3b82f6;
+    --accent-2: #0e7490;
+    --accent-2-light: #22d3ee;
+}
+
+:root[data-palette="sunset"] {
+    --accent: #f97316;
+    --accent-2: #db2777;
+    --accent-2-light: #fb923c;
+}
+
+:root[data-palette="emeraude"] {
+    --accent: #10b981;
+    --accent-2: #0f766e;
+    --accent-2-light: #2dd4bf;
+}
+
 :root {
     color-scheme: dark;
 
     /* Branding et couleurs principales */
-    --color-primary: #308546;
-    --color-primary-light: #22c55e;
-    --color-secondary: #646cff;
+    --color-primary: var(--accent-2);
+    --color-primary-light: var(--accent-2-light);
+    --color-secondary: var(--accent);
     --color-danger: #ef4444;
     --color-success: #22c55e;
     --color-warning: #f59e0b;
+    --color-success-text: #22c55e;
 
     /* Variantes d’arrière-plan */
     --color-bg: #1a1a1a;
     --color-bg-secondary: #242424;
     --color-bg-overlay: rgba(0, 0, 0, 0.8);
-    --color-bg-th: #23243a;
+    --color-bg-th: color-mix(in oklab, var(--accent) 12%, #1a1a1a);
     --color-bg-img: #333;
 
     /* Bannières et gradients */
-    --color-banner-bg: linear-gradient(120deg, #23243a 60%, #308546 100%);
-    --linear-gradient-navbar: linear-gradient(112deg, #202035 40%, #1a1a1a 100%);
+    --color-banner-bg: linear-gradient(120deg, color-mix(in oklab, var(--accent) 14%, #1a1a1a) 60%, var(--accent-2) 100%);
+    --linear-gradient-navbar: linear-gradient(112deg, color-mix(in oklab, var(--accent) 10%, #1a1a1a) 40%, #1a1a1a 100%);
 
     /* Typographie et textes */
     --color-text: rgba(255, 255, 255, 0.87);
     --color-text-secondary: #d1d5db;
-    --color-label: #c0c0ff;
-    --color-subtitle: #a5b4fc;
+    --color-label: color-mix(in oklab, var(--accent) 45%, white);
+    --color-subtitle: color-mix(in oklab, var(--accent) 60%, white);
 
     /* Boutons */
     --color-button-bg: rgba(100, 108, 255, 0);
     /* Transparent */
-    --color-button-hover-bg: rgba(100, 108, 255, 0.1);
-    --color-button-active-bg: rgba(100, 108, 255, 0.15);
+    --color-button-hover-bg: color-mix(in srgb, var(--accent) 10%, transparent);
+    --color-button-active-bg: color-mix(in srgb, var(--accent) 15%, transparent);
     --color-button-border: transparent;
-    --color-button-border-hover: #646cff;
-    --color-button-border-active: #5050ff;
+    --color-button-border-hover: var(--accent);
+    --color-button-border-active: color-mix(in oklab, var(--accent) 85%, black);
     --color-button-text: #d1d5db;
 
     /* Inputs et modals */
     --color-input-bg: transparent;
     --color-input-border: #d1d5db;
-    --color-input-border-focus: #c0c0ff;
-    --color-input-shadow: rgba(99, 102, 241, 0.3);
-    --color-input-shadow-focus: rgba(99, 102, 241, 0.2);
+    --color-input-border-focus: color-mix(in oklab, var(--accent) 45%, white);
+    --color-input-shadow: color-mix(in srgb, var(--accent) 30%, transparent);
+    --color-input-shadow-focus: color-mix(in srgb, var(--accent) 20%, transparent);
     --color-modal-bg: #242424;
     --color-modal-text: #fff;
     --color-modal-border: #444;
@@ -51,11 +89,11 @@
     --color-modal-close: #6b7280;
 
     /* Cartes, ombres et borders */
-    --color-card-h3: #c0c0ff;
+    --color-card-h3: color-mix(in oklab, var(--accent) 45%, white);
     --color-border: #444;
-    --color-border-td: #29314a;
-    --color-shadow: rgba(100, 108, 255, 0.15);
-    --color-global-shadow: rgba(100, 108, 255, 0.5);
+    --color-border-td: color-mix(in oklab, var(--accent) 15%, #222);
+    --color-shadow: color-mix(in srgb, var(--accent) 15%, transparent);
+    --color-global-shadow: color-mix(in srgb, var(--accent) 50%, transparent);
     --color-card-shadow: rgba(255, 255, 255, 0.5);
 
     /* Spécifiques Statuts/Feedbacks */
@@ -63,15 +101,15 @@
     /* Success en transparent */
     --color-danger-bg: #ef444444;
     /* Danger en transparent */
-    --color-warning-bg: #343450;
+    --color-warning-bg: color-mix(in oklab, var(--accent) 14%, #242424);
 
     /* Divers */
-    --color-link: #646cff;
-    --color-link-hover: #5050ff;
+    --color-link: var(--accent);
+    --color-link-hover: color-mix(in oklab, var(--accent) 85%, black);
 
     /* États (survol / actif), pastilles, ombres portées */
-    --color-hover-bg: rgba(100, 108, 255, 0.15);
-    --color-active-bg: rgba(100, 108, 255, 0.18);
+    --color-hover-bg: color-mix(in srgb, var(--accent) 15%, transparent);
+    --color-active-bg: color-mix(in srgb, var(--accent) 18%, transparent);
     --color-text-strong: #fff;
     --color-pill-bg: rgba(0, 0, 0, 0.25);
     --color-pill-bg-hover: rgba(0, 0, 0, 0.4);
@@ -95,57 +133,60 @@
 :root[data-theme="light"] {
     color-scheme: light;
 
-    --color-primary: #308546;
-    --color-primary-light: #15803d;
-    --color-secondary: #4f56e8;
+    --accent-ink: color-mix(in oklab, var(--accent) 82%, black);
+    --color-success-text: #15803d;
+
+    --color-primary: var(--accent-2);
+    --color-primary-light: color-mix(in oklab, var(--accent-2) 85%, black);
+    --color-secondary: var(--accent-ink);
 
     --color-bg: #ffffff;
     --color-bg-secondary: #f4f5fa;
     --color-bg-overlay: rgba(15, 23, 42, 0.45);
-    --color-bg-th: #eceefb;
+    --color-bg-th: color-mix(in oklab, var(--accent) 10%, white);
     --color-bg-img: #e5e7eb;
 
-    --color-banner-bg: linear-gradient(120deg, #e8eaff 55%, #d3f2dc 100%);
-    --linear-gradient-navbar: linear-gradient(112deg, #ffffff 40%, #f1f2fb 100%);
+    --color-banner-bg: linear-gradient(120deg, color-mix(in oklab, var(--accent) 14%, white) 55%, color-mix(in oklab, var(--accent-2) 22%, white) 100%);
+    --linear-gradient-navbar: linear-gradient(112deg, #ffffff 40%, color-mix(in oklab, var(--accent) 6%, white) 100%);
 
     --color-text: #1f2330;
     --color-text-secondary: #4b5563;
-    --color-label: #4338ca;
-    --color-subtitle: #4f46e5;
+    --color-label: color-mix(in oklab, var(--accent) 70%, black);
+    --color-subtitle: var(--accent-ink);
 
-    --color-button-bg: rgba(79, 70, 229, 0);
-    --color-button-hover-bg: rgba(79, 70, 229, 0.08);
-    --color-button-active-bg: rgba(79, 70, 229, 0.14);
-    --color-button-border-hover: #4f56e8;
-    --color-button-border-active: #4338ca;
+    --color-button-bg: color-mix(in srgb, var(--accent) 0%, transparent);
+    --color-button-hover-bg: color-mix(in srgb, var(--accent) 8%, transparent);
+    --color-button-active-bg: color-mix(in srgb, var(--accent) 14%, transparent);
+    --color-button-border-hover: var(--accent-ink);
+    --color-button-border-active: color-mix(in oklab, var(--accent) 70%, black);
     --color-button-text: #374151;
 
     --color-input-border: #c7cad6;
-    --color-input-border-focus: #4f56e8;
-    --color-input-shadow: rgba(79, 70, 229, 0.25);
-    --color-input-shadow-focus: rgba(79, 70, 229, 0.15);
+    --color-input-border-focus: var(--accent-ink);
+    --color-input-shadow: color-mix(in srgb, var(--accent) 25%, transparent);
+    --color-input-shadow-focus: color-mix(in srgb, var(--accent) 15%, transparent);
     --color-modal-bg: #ffffff;
     --color-modal-text: #111827;
     --color-modal-border: #e2e4ec;
     --color-modal-shadow: rgba(15, 23, 42, 0.15);
     --color-modal-close: #6b7280;
 
-    --color-card-h3: #4338ca;
+    --color-card-h3: color-mix(in oklab, var(--accent) 70%, black);
     --color-border: #e2e4ec;
-    --color-border-td: #e5e7f0;
-    --color-shadow: rgba(79, 70, 229, 0.10);
+    --color-border-td: color-mix(in oklab, var(--accent) 6%, #e5e7eb);
+    --color-shadow: color-mix(in srgb, var(--accent) 10%, transparent);
     --color-global-shadow: rgba(15, 23, 42, 0.12);
     --color-card-shadow: rgba(15, 23, 42, 0.15);
 
     --color-success-bg: #30854622;
     --color-danger-bg: #ef444420;
-    --color-warning-bg: #eef0ff;
+    --color-warning-bg: color-mix(in oklab, var(--accent) 8%, white);
 
-    --color-link: #4f56e8;
-    --color-link-hover: #4338ca;
+    --color-link: var(--accent-ink);
+    --color-link-hover: color-mix(in oklab, var(--accent) 70%, black);
 
-    --color-hover-bg: rgba(79, 70, 229, 0.08);
-    --color-active-bg: rgba(79, 70, 229, 0.12);
+    --color-hover-bg: color-mix(in srgb, var(--accent) 8%, transparent);
+    --color-active-bg: color-mix(in srgb, var(--accent) 12%, transparent);
     --color-text-strong: #111827;
     --color-pill-bg: rgba(255, 255, 255, 0.75);
     --color-pill-bg-hover: #ffffff;

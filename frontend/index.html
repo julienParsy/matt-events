@@ -55,15 +55,14 @@
   <!-- tiny -->
   <meta name="referrer" content="origin">
 
-  <!-- Thème : appliqué avant le premier affichage pour éviter un flash (voir src/hooks/useTheme.js) -->
+  <!-- Thème et palette : appliqués avant le premier affichage pour éviter un flash
+       (voir src/hooks/useTheme.js et src/hooks/usePalette.js). Sombre par défaut. -->
   <script>
     (function () {
-      var t = null;
-      try { t = localStorage.getItem('theme'); } catch (e) { }
-      if (t !== 'light' && t !== 'dark') {
-        t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-      }
-      document.documentElement.dataset.theme = t;
+      var t = null, p = null;
+      try { t = localStorage.getItem('theme'); p = localStorage.getItem('palette'); } catch (e) { }
+      document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark';
+      if (p && /^[a-z]+$/.test(p)) document.documentElement.dataset.palette = p;
     })();
   </script>
 

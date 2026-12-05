@@ -6,6 +6,7 @@ import btnStyles from '../../styles/components/Button.module.css';
 import { Sun, Moon } from 'lucide-react';
 import useLogo from '../../hooks/useLogo';
 import useTheme from '../../hooks/useTheme';
+import PalettePicker from './PalettePicker';
 
 const FOCUSABLE = 'a[href], button:not([disabled])';
 
@@ -185,6 +186,8 @@ export default function NavBar({ isAdmin, handleLogout, cart }) {
 
                 {/* Panier toujours visible (ordinateur et mobile) + burger sur mobile */}
                 <div className={styles.actions}>
+                    <PalettePicker buttonClassName={styles.themeToggle} />
+
                     <button
                         type="button"
                         className={styles.themeToggle}
