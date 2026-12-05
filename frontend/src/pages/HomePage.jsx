@@ -24,7 +24,7 @@ const Icon = ({ children }) => (
 const UNIVERS = [
     {
         title: "Sonorisation",
-        cats: ["son"],
+        cats: ["son-video"],
         cta: "Voir la sonorisation",
         text: "Enceintes, tables de mixage, micros sans fil.",
         icon: (
