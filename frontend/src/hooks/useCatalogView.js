@@ -42,6 +42,16 @@ export default function useCatalogView({ categories, catalog, packs, sousCategor
         setSearchParams(params);
     };
 
+    // Tout effacer d'un coup (catégorie, sous-catégorie, budget, recherche) : une seule mise à jour de l'adresse
+    const resetFilters = () => {
+        const params = new URLSearchParams(searchParams);
+        params.delete('cat');
+        params.delete('prix');
+        setSearchParams(params);
+        setSelectedSousCategory(null);
+        setSearch('');
+    };
+
     const isAllActive = selectedCategory === null;
     const isPackView = selectedCategory === PACKS_KEY;
 
@@ -67,11 +77,11 @@ export default function useCatalogView({ categories, catalog, packs, sousCategor
     const sousCategoriesWithContent = sousCategories.filter(sc => packs.some(packIn(sc)));
 
     // Packs regroupés par sous-catégorie (+ « Autres packs » pour ceux sans sous-catégorie)
-    const packSections = (prefix = '') => [
-        ...sousCategories.map(sc => ({ key: 'souscat-' + sc.id, title: prefix + sc.nom, items: asPacks(packs.filter(packIn(sc))) })),
+    const packSections = () => [
+        ...sousCategories.map(sc => ({ key: 'souscat-' + sc.id, title: sc.nom, items: asPacks(packs.filter(packIn(sc))) })),
         {
             key: 'souscat-autres',
-            title: prefix ? prefix + 'Autres' : 'Autres packs',
+            title: 'Autres packs',
             items: asPacks(packs.filter(p => !sousCategories.some(sc => packIn(sc)(p)))),
         },
     ];
@@ -82,13 +92,22 @@ export default function useCatalogView({ categories, catalog, packs, sousCategor
         sections = selectedSousCategory
             ? [{ key: 'packs', title: selectedSousCategory.nom, items: asPacks(packs.filter(packIn(selectedSousCategory))) }]
             : packSections();
+    } else if (isAllActive) {
+        // « Tous les produits » : une seule grille (paginée), le tri par prix porte sur l'ensemble
+        sections = [{
+            key: 'tous',
+            title: 'Tous les produits',
+            items: filterAndSort([
+                ...catalog.flatMap(group => group.produits).map(prod => ({ ...prod, _type: 'produit' })),
+                ...packs.map(pack => ({ ...pack, _type: 'pack' })),
+            ]),
+        }];
     } else {
         const selectedIds = Array.isArray(selectedCategory)
             ? selectedCategory.map(c => c.id)
             : selectedCategory ? [selectedCategory.id] : [];
         const groups = selectedIds.length ? catalog.filter(g => selectedIds.includes(g.id)) : catalog;
         sections = groups.map(group => ({ key: 'cat-' + group.id, title: group.nom, items: asProducts(group.produits) }));
-        if (isAllActive) sections.push(...packSections('Packs – '));
     }
 
     // Budget appliqué en dernier : les compteurs du filtre portent sur la vue avant ce filtre
@@ -102,6 +121,7 @@ export default function useCatalogView({ categories, catalog, packs, sousCategor
         selectedCategory, setSelectedCategory,
         selectedSousCategory, setSelectedSousCategory,
         priceRange, setPriceRange,
+        resetFilters,
         search, setSearch,
         sortByPrice, setSortByPrice,
         isAllActive, isPackView,

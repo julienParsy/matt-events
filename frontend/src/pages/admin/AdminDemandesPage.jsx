@@ -9,6 +9,8 @@ import { AuthContext } from '../../contexts/AuthContext';
 import AdminHeader from '../../components/admin/AdminHeader';
 import DocumentModal from '../../components/admin/DocumentModal';
 import { Alert } from '../../components/admin/FormControls';
+import Pagination from '../../components/ui/Pagination';
+import usePagination from '../../hooks/usePagination';
 import ui from '../../styles/components/AdminUI.module.css';
 import styles from '../../styles/pages/AdminDemandesPage.module.css';
 
@@ -53,7 +55,10 @@ export default function AdminDemandesPage() {
 
     const filtered = demandes.filter(d => filtre === 'toutes' || d.statut === filtre);
     const countFor = value => (value === 'toutes' ? demandes.length : demandes.filter(d => d.statut === value).length);
-    const allSelected = filtered.length > 0 && filtered.every(d => selectedIds.includes(d.id));
+    const pagination = usePagination(filtered, { resetKey: filtre });
+    const pageItems = pagination.pageItems;
+    // « Tout sélectionner » porte sur la page affichée : on ne sélectionne pas de lignes invisibles
+    const allSelected = pageItems.length > 0 && pageItems.every(d => selectedIds.includes(d.id));
 
     const changeFiltre = value => {
         setFiltre(value);
@@ -80,7 +85,7 @@ export default function AdminDemandesPage() {
     };
 
     const toggleSelect = id => setSelectedIds(prev => (prev.includes(id) ? prev.filter(i => i !== id) : [...prev, id]));
-    const toggleSelectAll = () => setSelectedIds(allSelected ? [] : filtered.map(d => d.id));
+    const toggleSelectAll = () => setSelectedIds(allSelected ? [] : pageItems.map(d => d.id));
 
     const handleDemandePDF = async id => {
         try {
@@ -168,7 +173,7 @@ export default function AdminDemandesPage() {
                                                 className={ui.checkbox}
                                                 checked={allSelected}
                                                 onChange={toggleSelectAll}
-                                                aria-label="Tout sélectionner"
+                                                aria-label="Sélectionner toute la page"
                                             />
                                         </th>
                                         <th>Client</th>
@@ -179,7 +184,7 @@ export default function AdminDemandesPage() {
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    {filtered.map(d => {
+                                    {pageItems.map(d => {
                                         const statut = STATUTS[d.statut] || { label: d.statut, tag: ui.tagNeutral };
                                         const selected = selectedIds.includes(d.id);
                                         return (
@@ -257,6 +262,8 @@ export default function AdminDemandesPage() {
                             </table>
                         </div>
                     )}
+
+                    <Pagination pagination={pagination} label="demandes" onPageChange={() => setSelectedIds([])} />
                 </section>
             </div>
 

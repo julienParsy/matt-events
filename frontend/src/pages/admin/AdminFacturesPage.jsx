@@ -8,6 +8,8 @@ import AdminHeader from '../../components/admin/AdminHeader';
 import FactureEditor from '../../components/admin/FactureEditor';
 import Modal from '../../components/ui/Modal';
 import { Alert } from '../../components/admin/FormControls';
+import Pagination from '../../components/ui/Pagination';
+import usePagination from '../../hooks/usePagination';
 import { savePdf, blobErrorMessage } from '../../utils/pdf';
 import { formatPrice } from '../../utils/cart';
 import ui from '../../styles/components/AdminUI.module.css';
@@ -72,6 +74,7 @@ export default function AdminFacturesPage() {
         || (d.client || '').toLowerCase().includes(q)
         || String(d.demandeId || '').includes(q))), [docs, filtre, q]);
     const countFor = value => docs.filter(d => match(d, value)).length;
+    const pagination = usePagination(filtered, { resetKey: `${filtre}|${q}` });
 
     const download = async doc => {
         setBusyId(doc.id);
@@ -181,7 +184,7 @@ export default function AdminFacturesPage() {
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    {filtered.map(doc => (
+                                    {pagination.pageItems.map(doc => (
                                         <tr key={doc.id}>
                                             <td data-label="Numéro" className={ui.cellStrong}>
                                                 <div className={tableStyles.value}>
@@ -232,6 +235,8 @@ export default function AdminFacturesPage() {
                             </table>
                         </div>
                     )}
+
+                    {!loading && <Pagination pagination={pagination} label="documents" />}
                 </section>
             </div>
 

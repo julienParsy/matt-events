@@ -1,0 +1,117 @@
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-border);
+}
+
+.range {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--color-text-secondary);
+}
+
+.range strong {
+    color: var(--color-text);
+}
+
+.pages {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.page,
+.arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 38px;
+    height: 38px;
+    padding: 0 0.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.page:hover,
+.arrow:hover:not(:disabled) {
+    border-color: var(--color-secondary);
+    background: var(--color-hover-bg);
+}
+
+.page:focus-visible,
+.arrow:focus-visible {
+    outline: 2px solid var(--color-label);
+    outline-offset: 2px;
+}
+
+.pageActive,
+.pageActive:hover {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: #fff;
+    cursor: default;
+}
+
+.arrow:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.gap {
+    min-width: 1.5rem;
+    text-align: center;
+    color: var(--color-text-secondary);
+}
+
+.size {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.88rem;
+    color: var(--color-text-secondary);
+}
+
+.size select {
+    height: 36px;
+    padding: 0 0.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: 9px;
+    background: var(--color-bg-secondary);
+    color: var(--color-text);
+    font: inherit;
+    cursor: pointer;
+}
+
+/* Mobile : les numéros passent sur toute la largeur, centrés */
+@media (max-width: 600px) {
+    .pagination {
+        justify-content: center;
+    }
+
+    .pages {
+        order: -1;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .page,
+    .arrow {
+        min-width: 34px;
+        height: 34px;
+    }
+}

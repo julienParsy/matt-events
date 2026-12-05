@@ -31,15 +31,106 @@
     scroll-margin-top: calc(var(--navbar-height) + 1rem);
 }
 
+/* Espace entre la dernière section (même repliée) et le pied de page */
+.shopSection:last-child {
+    padding-bottom: 3rem;
+}
+
 .shopSection + .shopSection {
     margin-top: 1rem;
+}
+
+/* Barre « Tout déplier / Tout replier » */
+.sectionsBar {
+    display: flex;
+    justify-content: flex-end;
+    margin: 1.5rem 1.5rem 0;
+}
+
+.expandAll {
+    padding: 0.35rem 0.9rem;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--color-text-secondary);
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.expandAll:hover {
+    border-color: var(--color-secondary);
+    color: var(--color-text);
+}
+
+/* Titre de section cliquable (accordéon) */
+.sectionHeading {
+    margin: 1.5rem 1.5rem 0;
 }
 
 .sectionHeader {
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    margin: 2rem 1.5rem 0;
+    width: 100%;
+    padding: 0.4rem 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.sectionHeader:focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 4px;
+    border-radius: 6px;
+}
+
+.sectionChevron {
+    flex-shrink: 0;
+    color: var(--color-subtitle);
+    transform: rotate(-90deg);
+    transition: transform 0.2s;
+}
+
+.sectionChevronOpen {
+    transform: rotate(0deg);
+}
+
+.sectionHeader:hover .sectionTitle {
+    color: var(--color-secondary);
+}
+
+/* Bas de section : « 12 sur 30 » + Voir plus / Voir moins */
+.moreBar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin: 0 1.5rem 1rem;
+}
+
+.moreCount {
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+}
+
+.moreBtn {
+    padding: 0.5rem 1.3rem;
+    border: 1px solid var(--color-secondary);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--color-text);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.moreBtn:hover {
+    background: var(--color-hover-bg);
 }
 
 /* Filet qui prolonge le titre jusqu'au bord */
@@ -52,6 +143,7 @@
 
 .sectionTitle {
     margin: 0;
+    transition: color 0.15s;
     font-size: 1.35rem;
     font-weight: 800;
     letter-spacing: -0.01em;
@@ -91,8 +183,14 @@
 }
 
 @media (max-width: 600px) {
-    .sectionHeader {
-        margin: 1.5rem 1rem 0;
+    .sectionHeading {
+        margin: 1.25rem 1rem 0;
+    }
+
+    .sectionsBar,
+    .moreBar {
+        margin-left: 1rem;
+        margin-right: 1rem;
     }
 
     .sectionTitle {
@@ -100,16 +198,7 @@
     }
 }
 
-/* ---- Barre de recherche + tri ---- */
-.search {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.75rem;
-    width: min(760px, 100%);
-    margin: 1rem auto 0.5rem;
-}
-
+/* ---- Recherche + tri ---- */
 /* Champ + icône loupe + bouton « effacer » */
 .searchField {
     position: relative;
@@ -147,6 +236,8 @@
 .searchInput {
     width: 100%;
     padding: 0.55rem 2.5rem 0.55rem 2.75rem;
+    /* Texte d'aide trop long sur un petit écran : coupé proprement par « … » */
+    text-overflow: ellipsis;
 }
 
 .searchInput::placeholder {
@@ -219,23 +310,6 @@
     box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-secondary) 30%, transparent);
 }
 
-/* ---------- Breakpoints ---------- */
-
-/* Mobile ≤ 600px : champ puis tri, chacun sur toute la largeur */
-@media (max-width: 600px) {
-    .search {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0.6rem;
-        padding: 0 0.25rem;
-    }
-
-    .searchField,
-    .sortSelect {
-        width: 100%;
-    }
-}
-
 /* Accessibilité : pas d'animations si l'utilisateur les réduit */
 @media (prefers-reduced-motion: reduce) {
 
@@ -303,5 +377,257 @@
 @media (max-width: 768px) {
     .grid4 {
         grid-template-columns: 1fr;
+    }
+}
+/* ==========================================================
+   Boutique : bandeau de filtres à gauche, produits à droite
+   ========================================================== */
+
+/* En-tête de la boutique : titre à gauche, recherche à droite (même famille que l'en-tête admin) */
+.shopHeader {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+    margin: 1.5rem 2rem;
+    padding: 1.75rem 2rem;
+    border: 1px solid var(--color-border);
+    border-radius: 24px;
+    background:
+        radial-gradient(60% 120% at 0% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%),
+        radial-gradient(50% 120% at 100% 100%, color-mix(in srgb, var(--accent-2) 28%, transparent), transparent 60%),
+        var(--color-banner-bg);
+    box-shadow: 0 8px 30px var(--color-shadow);
+}
+
+.shopHeaderText {
+    min-width: 0;
+}
+
+.shopEyebrow {
+    margin: 0 0 0.2rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-subtitle);
+}
+
+.shopTitle {
+    margin: 0;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    text-align: left;
+    color: var(--color-text);
+}
+
+.shopSubtitle {
+    margin: 0.45rem 0 0;
+    color: var(--color-text-secondary);
+}
+
+.shopHeaderSearch {
+    flex: 0 1 440px;
+    min-width: 0;
+}
+
+/* Admin « Produits & packs » : même mise en page sous l'en-tête admin */
+.adminCatalog {
+    margin-top: 1.5rem;
+}
+
+.adminCatalog .shopLayout {
+    margin: 0 1.5rem;
+}
+
+/* Recherche dans la barre de résultats (admin) */
+.resultsSearch {
+    flex: 0 1 360px;
+    min-width: 0;
+}
+
+.resultsSearch .searchInput {
+    min-height: 40px;
+    font-size: 0.92rem;
+}
+
+.shopLayout {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 2rem;
+    align-items: start;
+    margin: 0 2rem;
+}
+
+.shopContent {
+    min-width: 0;
+}
+
+/* Dans la colonne produits : la grille s'adapte à la place disponible, 5 colonnes au plus
+   (sur grand écran, une page de 10 articles = 2 rangées complètes) */
+.shopContent .grid4 {
+    grid-template-columns: repeat(auto-fill, minmax(max(230px, calc((100% - 4 * 1.5rem) / 5)), 1fr));
+    margin: 1.25rem 0;
+}
+
+.shopContent .sectionHeading,
+.shopContent .sectionsBar,
+.shopContent .moreBar {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.shopContent .sectionsBar {
+    margin-top: 0.75rem;
+}
+
+.shopContent .shopSection:first-of-type .sectionHeading {
+    margin-top: 0.5rem;
+}
+
+/* Barre au-dessus des produits : nombre de résultats, tri, filtres actifs */
+.resultsBar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.resultCount {
+    margin: 0 auto 0 0;
+    color: var(--color-text-secondary);
+}
+
+.resultCount strong {
+    color: var(--color-text);
+}
+
+.resultsSort {
+    min-height: 40px;
+    font-size: 0.92rem;
+}
+
+/* Bouton « Filtres » : seulement quand le bandeau devient un tiroir */
+.filtersBtn {
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 40px;
+    padding: 0.45rem 1rem;
+    border: 1px solid var(--color-pill-border);
+    border-radius: 999px;
+    background: var(--color-pill-bg);
+    color: var(--color-text);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.filtersBtn:hover {
+    border-color: var(--color-subtitle);
+}
+
+.filtersBadge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.3rem;
+    height: 1.3rem;
+    border-radius: 999px;
+    background: var(--color-secondary);
+    color: #fff;
+    font-size: 0.75rem;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.65rem 0.3rem 0.8rem;
+    border: 1px solid color-mix(in oklab, var(--color-secondary) 50%, transparent);
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--color-secondary) 12%, transparent);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.chip:hover {
+    background: color-mix(in oklab, var(--color-secondary) 22%, transparent);
+}
+
+.chipsReset {
+    padding: 0.3rem 0.4rem;
+    border: 0;
+    background: none;
+    color: var(--color-text-secondary);
+    font: inherit;
+    font-size: 0.85rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.chipsReset:hover {
+    color: var(--color-text);
+}
+
+@media (max-width: 900px) {
+    .shopLayout,
+    .adminCatalog .shopLayout {
+        grid-template-columns: minmax(0, 1fr);
+        margin: 0 1rem;
+    }
+
+    .shopHeader {
+        margin: 1rem;
+        padding: 1.4rem 1.25rem;
+        border-radius: 18px;
+    }
+
+    .shopHeaderSearch {
+        flex-basis: 100%;
+    }
+
+    .resultsSearch {
+        order: 2;
+        flex-basis: 100%;
+    }
+
+    .filtersBtn {
+        display: inline-flex;
+    }
+
+    .resultCount {
+        order: 3;
+        width: 100%;
+        margin: 0;
+        font-size: 0.9rem;
+    }
+
+    .chips {
+        order: 4;
+    }
+
+    .resultsSort {
+        width: auto;
+        margin-left: auto;
     }
 }

@@ -12,8 +12,8 @@
     border: 1px solid var(--color-border);
     border-radius: 24px;
     background:
-        radial-gradient(60% 120% at 0% 0%, rgba(100, 108, 255, 0.22), transparent 60%),
-        radial-gradient(50% 120% at 100% 100%, rgba(48, 133, 70, 0.28), transparent 60%),
+        radial-gradient(60% 120% at 0% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%),
+        radial-gradient(50% 120% at 100% 100%, color-mix(in srgb, var(--accent-2) 28%, transparent), transparent 60%),
         var(--color-banner-bg);
     box-shadow: 0 8px 30px var(--color-shadow);
 }

@@ -1,0 +1,77 @@
+/* @feature layout — Menu de choix de la palette de couleurs */
+
+.wrap {
+    position: relative;
+}
+
+.menu {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    z-index: 1200;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 190px;
+    padding: 0.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    background: var(--color-bg);
+    box-shadow: 0 12px 32px var(--color-elevated-shadow);
+}
+
+.title {
+    margin: 0.2rem 0.5rem 0.4rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+}
+
+.item {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    width: 100%;
+    min-height: 40px;
+    padding: 0.35rem 0.6rem;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--color-text);
+    font: inherit;
+    font-size: 0.95rem;
+    text-align: left;
+    cursor: pointer;
+}
+
+.item:hover,
+.item:focus-visible {
+    background: var(--color-hover-bg);
+    outline: none;
+}
+
+.itemActive {
+    font-weight: 700;
+}
+
+.swatch {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 3px var(--color-border);
+}
+
+.itemActive .swatch {
+    box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-secondary);
+}
+
+.label {
+    flex: 1;
+}
+
+.check {
+    color: var(--color-secondary);
+}
