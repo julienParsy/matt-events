@@ -23,9 +23,23 @@ export default function useCatalogView({ categories, catalog, packs, sousCategor
         return matched.length === 1 ? matched[0] : matched;
     }, [catParam, categories]);
 
+    // --- Packs mis en avant dans une vue catégorie : ?cat=son-video&packs=son (slugs de sous-catégories) ---
+    const packsParam = searchParams.get('packs') || '';
+    const featuredSousCategories = useMemo(() => {
+        if (!packsParam) return [];
+        const slugs = packsParam.split(',');
+        return sousCategories.filter(sc => slugs.includes(slugify(sc.nom)));
+    }, [packsParam, sousCategories]);
+    const clearFeaturedPacks = () => {
+        const params = new URLSearchParams(searchParams);
+        params.delete('packs');
+        setSearchParams(params);
+    };
+
     // Clic sur un onglet : l'adresse change (lien partageable, bouton « Retour » du navigateur)
     const setSelectedCategory = value => {
         const params = new URLSearchParams(searchParams);
+        params.delete('packs');
         if (value === null) params.delete('cat');
         else if (value === PACKS_KEY) params.set('cat', PACKS_KEY);
         else params.set('cat', slugify(value.nom));
@@ -46,6 +60,7 @@ export default function useCatalogView({ categories, catalog, packs, sousCategor
     const resetFilters = () => {
         const params = new URLSearchParams(searchParams);
         params.delete('cat');
+        params.delete('packs');
         params.delete('prix');
         setSearchParams(params);
         setSelectedSousCategory(null);
@@ -108,6 +123,16 @@ export default function useCatalogView({ categories, catalog, packs, sousCategor
             : selectedCategory ? [selectedCategory.id] : [];
         const groups = selectedIds.length ? catalog.filter(g => selectedIds.includes(g.id)) : catalog;
         sections = groups.map(group => ({ key: 'cat-' + group.id, title: group.nom, items: asProducts(group.produits) }));
+        // Packs liés affichés en tête (ex. packs son avant les enceintes), dépliés avec la première catégorie
+        if (featuredSousCategories.length) {
+            const featured = featuredSousCategories.map(sc => ({
+                key: 'packs-' + sc.id,
+                title: 'Packs ' + sc.nom.toLowerCase(),
+                items: asPacks(packs.filter(packIn(sc))),
+                defaultOpen: true,
+            }));
+            sections = [...featured, ...sections.map((s, i) => ({ ...s, defaultOpen: i === 0 }))];
+        }
     }
 
     // Budget appliqué en dernier : les compteurs du filtre portent sur la vue avant ce filtre
@@ -120,6 +145,7 @@ export default function useCatalogView({ categories, catalog, packs, sousCategor
     return {
         selectedCategory, setSelectedCategory,
         selectedSousCategory, setSelectedSousCategory,
+        featuredSousCategories, clearFeaturedPacks,
         priceRange, setPriceRange,
         resetFilters,
         search, setSearch,

@@ -57,7 +57,8 @@ export default function CatalogSections({ view, renderItem }) {
     // Pendant une recherche ou avec un budget, tout est déplié : les résultats doivent se voir.
     // Sinon seule la première section est ouverte, pour voir au moins une liste d'articles.
     const filtering = !!search?.trim() || !!priceRange;
-    const openByDefault = index => filtering || index === 0;
+    // Une section peut imposer son état de départ (defaultOpen), ex. packs son + catégorie Son & Vidéo
+    const openByDefault = index => filtering || (visibleSections[index]?.defaultOpen ?? index === 0);
     const isOpen = (key, index) => !showSectionTitles || (openOverrides[key] ?? openByDefault(index));
     const allOpen = visibleSections.every((s, i) => isOpen(s.key, i));
     const toggle = (key, index) => setOpenOverrides(prev => ({ ...prev, [key]: !isOpen(key, index) }));

@@ -27,6 +27,13 @@ export default function CatalogBrowser({ categories, catalog, packs, view, rende
         }
     } else if (selected) {
         chips.push({ key: 'cat', label: [].concat(selected).map(c => c.nom).join(', '), onRemove: () => view.setSelectedCategory(null) });
+        if (view.featuredSousCategories.length) {
+            chips.push({
+                key: 'packs',
+                label: 'Packs ' + view.featuredSousCategories.map(sc => sc.nom.toLowerCase()).join(', '),
+                onRemove: view.clearFeaturedPacks,
+            });
+        }
     }
     if (view.priceRange) {
         chips.push({ key: 'prix', label: view.priceRange.label, onRemove: () => view.setPriceRange(null) });

@@ -21,10 +21,12 @@ const Icon = ({ children }) => (
 );
 
 // cats : onglet(s) de la boutique ouverts par la carte (nom de la catégorie en minuscules, sans accents)
+// packs : sous-catégorie(s) de packs affichées en premier dans cet onglet
 const UNIVERS = [
     {
         title: "Sonorisation",
         cats: ["son-video"],
+        packs: ["son"],
         cta: "Voir la sonorisation",
         text: "Enceintes, tables de mixage, micros sans fil.",
         icon: (
@@ -143,7 +145,7 @@ export default function HomePage() {
                 </p>
                 <div className={styles.grid}>
                     {UNIVERS.map(u => (
-                        <Link key={u.title} to={shopLink(u.cats)} className={styles.card}>
+                        <Link key={u.title} to={shopLink(u.cats, u.packs)} className={styles.card}>
                             <span className={styles.cardIcon}>{u.icon}</span>
                             <h3 className={styles.cardTitle}>{u.title}</h3>
                             <p className={styles.cardText}>{u.text}</p>

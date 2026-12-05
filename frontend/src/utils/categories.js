@@ -13,8 +13,13 @@ export function slugify(name) {
         .replace(/^-+|-+$/g, '');
 }
 
-/** Lien vers un ou plusieurs onglets : shopLink('son'), shopLink(['projecteurs', 'lyres-scanners']) */
-export function shopLink(slugs) {
+/**
+ * Lien vers un ou plusieurs onglets : shopLink('son-video'), shopLink(['projecteurs', 'lyres-scanners']).
+ * packs (facultatif) : sous-catégories de packs affichées en tête, ex. shopLink('son-video', 'son')
+ */
+export function shopLink(slugs, packs) {
     const list = [].concat(slugs || []).filter(Boolean);
-    return list.length ? `/shop?cat=${list.join(',')}` : '/shop';
+    if (!list.length) return '/shop';
+    const packList = [].concat(packs || []).filter(Boolean);
+    return `/shop?cat=${list.join(',')}` + (packList.length ? `&packs=${packList.join(',')}` : '');
 }
