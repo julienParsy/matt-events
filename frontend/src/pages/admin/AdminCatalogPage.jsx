@@ -4,8 +4,7 @@ import ProductCard from '../../components/catalog/ProductCard';
 import ProductModal from '../../components/admin/ProductModal';
 import PackCard from '../../components/catalog/PackCard';
 import PackModal from '../../components/admin/PackModal';
-import CatalogToolbar from '../../components/catalog/CatalogToolbar';
-import CatalogSections from '../../components/catalog/CatalogSections';
+import CatalogBrowser from '../../components/catalog/CatalogBrowser';
 import useCatalogView from '../../hooks/useCatalogView';
 import { Package, Plus } from 'lucide-react';
 import AdminHeader from '../../components/admin/AdminHeader';
@@ -21,6 +20,7 @@ export default function AdminCatalogPage() {
     const [packs, setPacks] = useState([]);
     const [categories, setCategories] = useState([]);
     const [sousCategories, setSousCategories] = useState([]);
+    const [loading, setLoading] = useState(true); // premier chargement du catalogue
 
     // Fenêtres d'édition (produit et pack)
     const [modalOpen, setModalOpen] = useState(false);
@@ -59,6 +59,8 @@ export default function AdminCatalogPage() {
             setGroupedCatalog(data);
         } catch (err) {
             console.error('❌ Erreur chargement catalogue groupé :', err);
+        } finally {
+            setLoading(false);
         }
     };
 
@@ -134,12 +136,16 @@ export default function AdminCatalogPage() {
                         {isPackView ? 'Nouveau pack' : 'Nouveau produit'}
                     </button>
                 }
-            >
-                <CatalogToolbar categories={categories} view={view} />
-            </AdminHeader>
+            />
 
-            <CatalogSections
+            <div className={styles.adminCatalog}>
+            <CatalogBrowser
+                categories={categories}
+                catalog={groupedCatalog}
+                packs={packs}
                 view={view}
+                withSearch
+                loading={loading}
                 renderItem={item =>
                     item._type === 'pack' ? (
                         <PackCard
@@ -153,13 +159,14 @@ export default function AdminCatalogPage() {
                         <ProductCard
                             key={'prod-' + item.id}
                             produit={item}
-                            isAdmin
+                            isAdmin
                             onDelete={() => handleDeleteProduct(item.id)}
-                            onEdit={() => openEditProductModal(item)}
+                            onEdit={() => openEditProductModal(item)}
                         />
                     )
                 }
             />
+            </div>
 
             {/* MODALE PRODUIT */}
             {modalOpen === 'product' && (

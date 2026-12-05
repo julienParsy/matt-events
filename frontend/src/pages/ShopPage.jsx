@@ -2,8 +2,8 @@
 import React, { useEffect, useState } from 'react';
 import ProductCard from '../components/catalog/ProductCard';
 import PackCard from '../components/catalog/PackCard';
-import CatalogToolbar from '../components/catalog/CatalogToolbar';
-import CatalogSections from '../components/catalog/CatalogSections';
+import CatalogBrowser from '../components/catalog/CatalogBrowser';
+import { CatalogSearch } from '../components/catalog/CatalogSearch';
 import useCatalogView from '../hooks/useCatalogView';
 import { Seo } from '../components/layout/Seo';
 import { PACKS_KEY } from '../utils/categories';
@@ -16,6 +16,7 @@ export default function ShopPage({ cart, setCart }) {
     const [packs, setPacks] = useState([]);
     const [categories, setCategories] = useState([]);
     const [sousCategories, setSousCategories] = useState([]);
+    const [loading, setLoading] = useState(true);
 
     // Onglet, budget (dans l'adresse), recherche, tri et sections : logique partagée avec l'admin
     const view = useCatalogView({ categories, catalog, packs, sousCategories });
@@ -39,6 +40,8 @@ export default function ShopPage({ cart, setCart }) {
             setSousCategories(sousCatRes.data);
         } catch (err) {
             console.error('Erreur chargement shop', err);
+        } finally {
+            setLoading(false);
         }
     };
 
@@ -87,17 +90,34 @@ export default function ShopPage({ cart, setCart }) {
         };
     }
 
+    const productCount = catalog.reduce((n, group) => n + group.produits.length, 0);
+
     // --- Rendu ---
     return (
         <div className={styles.shopPage}>
             {seo && <Seo title={seo.title} description={seo.description} />}
-            <div className="banner">
-                <h1>Boutique</h1>
-                <CatalogToolbar categories={categories} view={view} />
-            </div>
 
-            <CatalogSections
+            <header className={styles.shopHeader}>
+                <div className={styles.shopHeaderText}>
+                    <p className={styles.shopEyebrow}>Location son & lumière</p>
+                    <h1 className={styles.shopTitle}>Boutique</h1>
+                    {productCount > 0 && (
+                        <p className={styles.shopSubtitle}>
+                            {productCount} produits et {packs.length} packs à louer pour vos événements
+                        </p>
+                    )}
+                </div>
+                <div className={styles.shopHeaderSearch}>
+                    <CatalogSearch search={view.search} setSearch={view.setSearch} />
+                </div>
+            </header>
+
+            <CatalogBrowser
+                categories={categories}
+                catalog={catalog}
+                packs={packs}
                 view={view}
+                loading={loading}
                 renderItem={item =>
                     item._type === 'pack' ? (
                         <PackCard key={'pack-' + item.id} pack={item} onAddPack={handleAddPack} cart={cart} />
